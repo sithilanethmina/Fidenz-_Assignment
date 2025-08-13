@@ -1,6 +1,6 @@
 "use client";
 
-import { WeatherCardProps } from "../types/weather";
+import { WeatherCardProps, WeatherData } from "../types/weather";
 import {
   X,
   Sun,
@@ -85,7 +85,11 @@ export default function WeatherCard({
   weather,
   index,
   onRemove,
-}: WeatherCardProps & { onRemove?: (cityName: string) => void }) {
+  onClick,
+}: WeatherCardProps & {
+  onRemove?: (cityName: string) => void;
+  onClick?: (weather: WeatherData) => void;
+}) {
   const cardGradient = getCardGradient(index);
   const weatherIcon = getWeatherIcon(weather.weather);
 
@@ -99,9 +103,12 @@ export default function WeatherCard({
   const currentDate = formatDate(new Date().toISOString());
 
   return (
-    <div className="w-full max-w-sm sm:max-w-md md:max-w-lg bg-[#1e293b] text-white overflow-hidden shadow-lg ">
+    <div
+      className="w-full max-w-sm sm:max-w-md md:max-w-lg bg-[#1e293b] text-white overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-200"
+      onClick={() => onClick?.(weather)}
+    >
       {/* Top Section */}
-      <div className="bg-gradient-to-r from-sky-500 to-sky-400 p-3 sm:p-4 flex flex-col gap-3 sm:gap-4">
+      <div className="bg-gradient-to-r from-sky-500 to-sky-400 p-4 sm:p-6 flex flex-col gap-4 sm:gap-5">
         <div className="flex justify-between items-start gap-2">
           <div className="min-w-0 flex-1">
             <h2 className="text-sm sm:text-lg font-semibold truncate">
@@ -115,26 +122,30 @@ export default function WeatherCard({
             {weather.temperature.current.toFixed(0)}°C
           </h1>
         </div>
-        <div className="flex items-center gap-2">
-          <Cloud size={16} className="sm:w-5 sm:h-5" />
-          <p className="capitalize text-xs sm:text-sm md:text-base truncate">
-            {weather.weather.description}
-          </p>
-        </div>
-        <div className="flex justify-between text-xs sm:text-sm opacity-80 gap-2">
-          <span className="whitespace-nowrap">
-            Min: {weather.temperature.min.toFixed(0)}°C
-          </span>
-          <span className="whitespace-nowrap">
-            Max: {weather.temperature.max.toFixed(0)}°C
-          </span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <img
+              src={`https://openweathermap.org/img/wn/${weather.weather.icon}@2x.png`}
+            />
+            <p className="capitalize text-xs sm:text-sm md:text-base truncate">
+              {weather.weather.description}
+            </p>
+          </div>
+          <div className="flex flex-col text-xs sm:text-sm opacity-80 text-right">
+            <span className="whitespace-nowrap">
+              Min: {weather.temperature.min.toFixed(0)}°C
+            </span>
+            <span className="whitespace-nowrap">
+              Max: {weather.temperature.max.toFixed(0)}°C
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Bottom Section */}
-      <div className="p-3 sm:p-4">
+      <div className="p-4 sm:p-6">
         {/* Mobile Layout - Stacked */}
-        <div className="block sm:hidden space-y-3">
+        <div className="block sm:hidden space-y-4">
           <div className="flex justify-between items-center">
             <span className="text-xs whitespace-nowrap">
               Pressure: {weather.atmospheric.pressure}hPa

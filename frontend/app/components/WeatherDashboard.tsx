@@ -5,11 +5,14 @@ import { useWeather } from "../hooks/useWeather";
 import WeatherCard from "./WeatherCard";
 import ErrorBoundary from "./ErrorBoundary";
 import WeatherLoader from "../loaders/loader";
+import CityWeatherDetail from "./CityWeatherDetail";
+import { WeatherData } from "../types/weather";
 
 function WeatherDashboardContent() {
   const { data, loading, error, lastUpdated, refreshWeather, retryFetch } =
     useWeather();
   const [searchCity, setSearchCity] = useState("");
+  const [selectedCity, setSelectedCity] = useState<WeatherData | null>(null);
 
   const formatLastUpdated = (date: Date | null): string => {
     if (!date) return "Never";
@@ -27,6 +30,21 @@ function WeatherDashboardContent() {
       setSearchCity("");
     }
   };
+
+  const handleCityClick = (weather: WeatherData) => {
+    setSelectedCity(weather);
+  };
+
+  const handleBackToList = () => {
+    setSelectedCity(null);
+  };
+
+  // Show detailed view if a city is selected
+  if (selectedCity) {
+    return (
+      <CityWeatherDetail weather={selectedCity} onBack={handleBackToList} />
+    );
+  }
 
   if (loading && data.length === 0) {
     return (
@@ -58,12 +76,6 @@ function WeatherDashboardContent() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500 rounded-full opacity-10 blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500 rounded-full opacity-10 blur-3xl"></div>
-      </div>
-
       <div className="relative z-10">
         {/* Header */}
         <header className="text-center py-8 px-4">
@@ -137,6 +149,7 @@ function WeatherDashboardContent() {
                 key={`${weather.name}-${index}`}
                 weather={weather}
                 index={index}
+                onClick={handleCityClick}
               />
             ))}
           </div>
@@ -155,7 +168,7 @@ function WeatherDashboardContent() {
         </main>
 
         {/* Footer */}
-        <footer className="bg-slate-800/30 backdrop-blur-sm border-t border-slate-600/30 mt-12">
+        <footer className="bg-slate-800/30  backdrop-blur-sm border-t border-slate-600/30 mt-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
               <div className="text-center sm:text-left">
