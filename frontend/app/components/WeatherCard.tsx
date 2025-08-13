@@ -99,81 +99,147 @@ export default function WeatherCard({
   const currentDate = formatDate(new Date().toISOString());
 
   return (
-    <div className="max-w-lg w-full bg-[#1e293b] text-white overflow-hidden shadow-lg">
+    <div className="w-full max-w-sm sm:max-w-md md:max-w-lg bg-[#1e293b] text-white overflow-hidden shadow-lg ">
       {/* Top Section */}
-      <div className="bg-gradient-to-r from-sky-500 to-sky-400 p-4 flex flex-col gap-4">
-        <div className="flex justify-between items-start">
-          <div>
-            <h2 className="text-lg font-semibold ">
+      <div className="bg-gradient-to-r from-sky-500 to-sky-400 p-3 sm:p-4 flex flex-col gap-3 sm:gap-4">
+        <div className="flex justify-between items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-sm sm:text-lg font-semibold truncate">
               {weather.name}, {weather.country}
             </h2>
-            <p className="text-sm opacity-80">
+            <p className="text-xs sm:text-sm opacity-80 whitespace-nowrap">
               {currentTime}, {currentDate}
             </p>
           </div>
-          <h1 className="text-4xl font-bold">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold whitespace-nowrap">
             {weather.temperature.current.toFixed(0)}°C
           </h1>
         </div>
         <div className="flex items-center gap-2">
-          <Cloud size={20} />
-          <p className="capitalize">{weather.weather.description}</p>
+          <Cloud size={16} className="sm:w-5 sm:h-5" />
+          <p className="capitalize text-xs sm:text-sm md:text-base truncate">
+            {weather.weather.description}
+          </p>
         </div>
-        <div className="flex justify-between text-sm opacity-80">
-          <p>Temp Min: {weather.temperature.min.toFixed(0)}°C</p>
-          <p>Temp Max: {weather.temperature.max.toFixed(0)}°C</p>
+        <div className="flex justify-between text-xs sm:text-sm opacity-80 gap-2">
+          <span className="whitespace-nowrap">
+            Min: {weather.temperature.min.toFixed(0)}°C
+          </span>
+          <span className="whitespace-nowrap">
+            Max: {weather.temperature.max.toFixed(0)}°C
+          </span>
         </div>
       </div>
 
       {/* Bottom Section */}
-      <div className="p-4 grid grid-cols-3 items-center text-sm text-white relative">
-        {/* Left column */}
-        <div className="space-y-1 pr-4">
-          <div>Pressure: {weather.atmospheric.pressure}hPa</div>
-          <div>Humidity: {weather.atmospheric.humidity}%</div>
+      <div className="p-3 sm:p-4">
+        {/* Mobile Layout - Stacked */}
+        <div className="block sm:hidden space-y-3">
+          <div className="flex justify-between items-center">
+            <span className="text-xs whitespace-nowrap">
+              Pressure: {weather.atmospheric.pressure}hPa
+            </span>
+            <span className="text-xs whitespace-nowrap">
+              Humidity: {weather.atmospheric.humidity}%
+            </span>
+          </div>
           {weather.visibility && (
-            <div>Visibility: {(weather.visibility / 1000).toFixed(1)} km</div>
+            <div className="text-xs whitespace-nowrap text-center">
+              Visibility: {(weather.visibility / 1000).toFixed(1)} km
+            </div>
           )}
-        </div>
-
-        {/* First custom divider */}
-        <div className="absolute left-1/3 top-4 bottom-4 w-px bg-gray-500"></div>
-
-        {/* Middle column */}
-        <div className="flex flex-col items-center justify-center px-4">
-          {/* Wind direction icon */}
-          <div
-            className="transform mb-1"
-            style={{ rotate: `${weather.wind.direction}deg` }}
-          >
-            {/* Example arrow icon — replace with your Lucide/heroicons arrow */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              className="w-6 h-6"
+          <div className="flex items-center justify-center gap-2">
+            <div
+              className="transform"
+              style={{ rotate: `${weather.wind.direction}deg` }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 3v18m0 0l-6-6m6 6l6-6"
-              />
-            </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="w-4 h-4"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v18m0 0l-6-6m6 6l6-6"
+                />
+              </svg>
+            </div>
+            <span className="text-xs whitespace-nowrap">
+              {weather.wind.speed.toFixed(1)} m/s {weather.wind.direction}°
+            </span>
           </div>
-          <div>
-            {weather.wind.speed.toFixed(1)} m/s {weather.wind.direction} Degree
+          <div className="flex justify-between items-center">
+            <span className="text-xs whitespace-nowrap">
+              Sunrise: {formatTime(weather.sunrise)}
+            </span>
+            <span className="text-xs whitespace-nowrap">
+              Sunset: {formatTime(weather.sunset)}
+            </span>
           </div>
         </div>
 
-        {/* Second custom divider */}
-        <div className="absolute left-2/3 top-4 bottom-4 w-px bg-gray-500"></div>
+        {/* Desktop Layout - Grid */}
+        <div className="hidden sm:grid grid-cols-3 items-center text-sm text-white relative">
+          {/* Left column */}
+          <div className="space-y-1 pr-4">
+            <div className="whitespace-nowrap">
+              Pressure: {weather.atmospheric.pressure}hPa
+            </div>
+            <div className="whitespace-nowrap">
+              Humidity: {weather.atmospheric.humidity}%
+            </div>
+            {weather.visibility && (
+              <div className="whitespace-nowrap">
+                Visibility: {(weather.visibility / 1000).toFixed(1)} km
+              </div>
+            )}
+          </div>
 
-        {/* Right column */}
-        <div className="space-y-1 pl-4 text-right">
-          <div>Sunrise: {formatTime(weather.sunrise)}</div>
-          <div>Sunset: {formatTime(weather.sunset)}</div>
+          {/* First custom divider */}
+          <div className="absolute left-1/3 top-0 bottom-0 w-px bg-gray-500"></div>
+
+          {/* Middle column */}
+          <div className="flex flex-col items-center justify-center px-4">
+            <div
+              className="transform mb-1"
+              style={{ rotate: `${weather.wind.direction}deg` }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="w-6 h-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v18m0 0l-6-6m6 6l6-6"
+                />
+              </svg>
+            </div>
+            <div className="whitespace-nowrap text-center text-xs">
+              {weather.wind.speed.toFixed(1)} m/s {weather.wind.direction}°
+            </div>
+          </div>
+
+          {/* Second custom divider */}
+          <div className="absolute left-2/3 top-0 bottom-0 w-px bg-gray-500"></div>
+
+          {/* Right column */}
+          <div className="space-y-1 pl-4 text-right">
+            <div className="whitespace-nowrap">
+              Sunrise: {formatTime(weather.sunrise)}
+            </div>
+            <div className="whitespace-nowrap">
+              Sunset: {formatTime(weather.sunset)}
+            </div>
+          </div>
         </div>
       </div>
     </div>
