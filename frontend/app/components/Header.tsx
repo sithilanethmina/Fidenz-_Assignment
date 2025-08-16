@@ -1,0 +1,291 @@
+"use client";
+
+import { useUser } from "@auth0/nextjs-auth0";
+import Link from "next/link";
+import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
+
+export default function Header() {
+  const { user, isLoading } = useUser();
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target as Node) &&
+        !(event.target as Element).closest(".mobile-menu-trigger")
+      ) {
+        setIsMobileMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  if (isLoading) {
+    return (
+      <header className="bg-slate-800/50 backdrop-blur-sm border-b border-slate-600/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <Link href="/" className="text-xl font-light text-white">
+              Weather App
+            </Link>
+            <div className="w-8 h-8 bg-slate-700 rounded-full animate-pulse"></div>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  return (
+    <>
+      <header className="bg-slate-800/50 backdrop-blur-sm border-b border-slate-600/50 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <Link
+              href="/"
+              className="text-xl font-light text-white hover:text-blue-300 transition-colors"
+            >
+              Weather App
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center">
+              {user ? (
+                <div className="relative" ref={dropdownRef}>
+                  <button
+                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                    className="flex items-center space-x-2 text-slate-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-800 px-2 py-1"
+                    aria-expanded={isDropdownOpen}
+                    aria-haspopup="true"
+                  >
+                    {user.picture ? (
+                      <img
+                        src={user.picture}
+                        alt={user.name || "Profile"}
+                        className="w-8 h-8 rounded-full border-2 border-slate-600"
+                      />
+                    ) : (
+                      <div className="w-8 h-8 bg-slate-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                        {user.name?.charAt(0)}
+                      </div>
+                    )}
+                    <span className="hidden sm:block text-sm font-medium">
+                      {user.nickname}
+                    </span>
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        isDropdownOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  {isDropdownOpen && (
+                    <div className="absolute right-0 mt-2 w-48 bg-slate-800 border border-slate-600 shadow-lg z-50 rounded-md">
+                      <div className="py-1">
+                        <div className="px-4 py-2 text-xs text-slate-400 border-b border-slate-600">
+                          Signed in as
+                        </div>
+                        <div className="px-4 py-2 text-sm text-white font-medium border-b border-slate-600">
+                          {user.name}
+                        </div>
+                        <Link
+                          href="/profile"
+                          className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+                          onClick={() => setIsDropdownOpen(false)}
+                        >
+                          Profile
+                        </Link>
+                        <a
+                          href="/auth/logout"
+                          className="block px-4 py-2 text-sm text-red-400 hover:text-red-200 hover:bg-red-700 transition-colors"
+                        >
+                          Sign out
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <a
+                  href="/auth/login"
+                  className="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 font-medium transition-colors"
+                >
+                  Sign in
+                </a>
+              )}
+            </div>
+
+            {/* Mobile Navigation */}
+            <div className="md:hidden">
+              {user ? (
+                <button
+                  onClick={() => setIsMobileMenuOpen(true)}
+                  className="mobile-menu-trigger text-slate-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-800 p-2"
+                  aria-label="Open menu"
+                >
+                  <svg
+                    className="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
+                </button>
+              ) : (
+                <a
+                  href="/auth/login"
+                  className="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 text-sm font-medium transition-colors rounded"
+                >
+                  Sign in
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Menu Portal - Only show if user is logged in */}
+      {mounted &&
+        user &&
+        isMobileMenuOpen &&
+        createPortal(
+          <>
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+
+            {/* Slide Menu */}
+            <div
+              ref={mobileMenuRef}
+              className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-slate-800 border-l border-slate-600 shadow-xl z-50 md:hidden transform transition-transform duration-300 ease-in-out ${
+                isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+              }`}
+            >
+              <div className="flex flex-col h-full">
+                {/* Header */}
+                <div className="flex items-center justify-between p-4 border-b border-slate-600">
+                  <h2 className="text-lg font-medium text-white">Menu</h2>
+                  <button
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-slate-300 hover:text-white transition-colors p-2"
+                    aria-label="Close menu"
+                  >
+                    <svg
+                      className="w-6 h-6"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 overflow-y-auto">
+                  {user ? (
+                    <div className="p-4">
+                      {/* User Info */}
+                      <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-600">
+                        {user.picture ? (
+                          <img
+                            src={user.picture}
+                            alt={user.name || "Profile"}
+                            className="w-12 h-12 rounded-full border-2 border-slate-600"
+                          />
+                        ) : (
+                          <div className="w-12 h-12 bg-slate-600 rounded-full flex items-center justify-center text-white text-lg font-medium">
+                            {user.name?.charAt(0)}
+                          </div>
+                        )}
+                        <div>
+                          <div className="text-sm text-slate-400">
+                            Signed in as
+                          </div>
+                          <div className="text-white font-medium">
+                            {user.name}
+                          </div>
+                          <div className="text-sm text-slate-300">
+                            {user.nickname}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Menu Items */}
+                      <nav className="space-y-2">
+                        <Link
+                          href="/profile"
+                          className="block px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors rounded-md"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Profile
+                        </Link>
+                        <a
+                          href="/auth/logout"
+                          className="block px-4 py-3 text-red-400 hover:text-red-200 hover:bg-red-700 transition-colors rounded-md"
+                        >
+                          Sign out
+                        </a>
+                      </nav>
+                    </div>
+                  ) : (
+                    <div className="p-4">
+                      <a
+                        href="/auth/login"
+                        className="block w-full text-center bg-slate-700 hover:bg-slate-600 text-white px-4 py-3 font-medium transition-colors rounded-md"
+                      >
+                        Sign in
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </>,
+          document.body
+        )}
+    </>
+  );
+}
