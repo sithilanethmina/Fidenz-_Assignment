@@ -16,7 +16,6 @@ function WeatherDashboardContent() {
   const [searchCity, setSearchCity] = useState("");
   const [selectedCity, setSelectedCity] = useState<WeatherData | null>(null);
   const { user, isLoading } = useUser();
-  console.log("User:", user, "Loading:", isLoading);
   const formatLastUpdated = (date: Date | null): string => {
     if (!date) return "Never";
     return new Intl.DateTimeFormat("en-US", {
