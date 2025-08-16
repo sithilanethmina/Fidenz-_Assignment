@@ -9,10 +9,10 @@ import jwksRsa from "jwks-rsa";
 dotenv.config({ path: "./.env.local" });
 
 const app = express();
-const port = process.env.API_PORT || 3003;
+const port = process.env.API_PORT;
 const baseUrl = process.env.APP_BASE_URL;
 const domain = process.env.AUTH0_DOMAIN;
-const issuerBaseUrl = `https://sithila.jp.auth0.com`; // Fixed template literal
+const issuerBaseUrl = process.env.AUTH0_DOMAIN; // Fixed template literal
 const audience = process.env.AUTH0_AUDIENCE;
 
 if (!baseUrl || !domain) {

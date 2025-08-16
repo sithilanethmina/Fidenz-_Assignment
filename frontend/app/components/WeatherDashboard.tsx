@@ -79,15 +79,19 @@ function WeatherDashboardContent() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 relative overflow-hidden">
       <div className="relative z-10">
-        {/* Header */}
+        {/* Loading indicator */}
         {isLoading && <WeatherLoader />}
 
         <header className="text-center py-8 px-4">
           <div className="flex items-center justify-center mb-6">
+            <img
+              src="/images/sun.png"
+              alt="Sun and Cloud"
+              className="w-15 h-15 mr-2"
+            />
             <h1 className="text-2xl md:text-3xl font-light text-white">
-              Weather App
+              Weather
             </h1>
-            <span>{user?.name ? ` - ${user.name}` : ""}</span>
           </div>
 
           {/* Search Bar */}
@@ -171,8 +175,6 @@ function WeatherDashboardContent() {
             </div>
           )}
         </main>
-
-        <Footer />
       </div>
     </div>
   );
