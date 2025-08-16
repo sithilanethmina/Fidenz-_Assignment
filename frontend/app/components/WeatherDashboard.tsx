@@ -8,13 +8,15 @@ import WeatherLoader from "../loaders/loader";
 import CityWeatherDetail from "./CityWeatherDetail";
 import Footer from "./Footer";
 import { WeatherData } from "../types/weather";
+import { useUser } from "@auth0/nextjs-auth0";
 
 function WeatherDashboardContent() {
   const { data, loading, error, lastUpdated, refreshWeather, retryFetch } =
     useWeather();
   const [searchCity, setSearchCity] = useState("");
   const [selectedCity, setSelectedCity] = useState<WeatherData | null>(null);
-
+  const { user, isLoading } = useUser();
+  console.log("User:", user, "Loading:", isLoading);
   const formatLastUpdated = (date: Date | null): string => {
     if (!date) return "Never";
     return new Intl.DateTimeFormat("en-US", {
@@ -79,11 +81,14 @@ function WeatherDashboardContent() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 relative overflow-hidden">
       <div className="relative z-10">
         {/* Header */}
+        {isLoading && <WeatherLoader />}
+
         <header className="text-center py-8 px-4">
           <div className="flex items-center justify-center mb-6">
             <h1 className="text-2xl md:text-3xl font-light text-white">
               Weather App
             </h1>
+            <span>{user?.name ? ` - ${user.name}` : ""}</span>
           </div>
 
           {/* Search Bar */}
