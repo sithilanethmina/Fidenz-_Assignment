@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "api": "node api-server.js"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.9.0",
