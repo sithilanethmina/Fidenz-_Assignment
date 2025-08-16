@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { WeatherData, WeatherDashboardState } from "../types/weather";
+import { WeatherDashboardState } from "../types/weather";
 import { WeatherService } from "../services/weatherService";
 
 export function useWeather() {
