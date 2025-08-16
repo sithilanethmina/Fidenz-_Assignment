@@ -1,6 +1,6 @@
 import { WeatherApiResponse, WeatherData } from "../types/weather";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export class WeatherService {
   private static instance: WeatherService;
