@@ -2,6 +2,31 @@ import { NextResponse } from "next/server";
 import { auth0 } from "./lib/auth0";
 
 export async function middleware(request) {
+  // Check for auth callback errors before processing
+  if (request.nextUrl.pathname === "/auth/callback") {
+    const error = request.nextUrl.searchParams.get("error");
+    const errorDescription =
+      request.nextUrl.searchParams.get("error_description");
+
+    if (
+      error === "access_denied" &&
+      errorDescription?.includes("Signups are disabled")
+    ) {
+      return NextResponse.redirect(
+        new URL("/auth/signup-disabled", request.url)
+      );
+    }
+
+    if (error) {
+      const errorUrl = new URL("/auth/error", request.url);
+      errorUrl.searchParams.set("error", error);
+      if (errorDescription) {
+        errorUrl.searchParams.set("description", errorDescription);
+      }
+      return NextResponse.redirect(errorUrl);
+    }
+  }
+
   const authRes = await auth0.middleware(request);
 
   // authentication routes — let the middleware handle it

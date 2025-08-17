@@ -85,7 +85,7 @@ function WeatherDashboardContent() {
           <p className="text-slate-300 mb-6">{error}</p>
           <button
             onClick={retryFetch}
-            className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-medium py-3 px-6  transition-all duration-200 transform hover:scale-105"
+            className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-medium py-3 px-6  transition-all duration-200 transform active:scale-95 cursor-pointer"
           >
             Try Again
           </button>
