@@ -26,7 +26,7 @@ export class WeatherService {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/weather`, {
+      const response = await fetch(`/api/weather`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
