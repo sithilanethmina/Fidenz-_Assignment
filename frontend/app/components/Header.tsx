@@ -10,7 +10,12 @@ export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState({
+    top: 0,
+    right: 0,
+  });
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,7 +26,9 @@ export default function Header() {
     function handleClickOutside(event: MouseEvent) {
       if (
         dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        !dropdownRef.current.contains(event.target as Node) &&
+        dropdownButtonRef.current &&
+        !dropdownButtonRef.current.contains(event.target as Node)
       ) {
         setIsDropdownOpen(false);
       }
@@ -39,6 +46,17 @@ export default function Header() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  const handleDropdownToggle = () => {
+    if (!isDropdownOpen && dropdownButtonRef.current) {
+      const rect = dropdownButtonRef.current.getBoundingClientRect();
+      setDropdownPosition({
+        top: rect.bottom + window.scrollY,
+        right: window.innerWidth - rect.right,
+      });
+    }
+    setIsDropdownOpen(!isDropdownOpen);
+  };
 
   if (isLoading) {
     return (
@@ -70,9 +88,10 @@ export default function Header() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center">
               {user ? (
-                <div className="relative" ref={dropdownRef}>
+                <div className="relative">
                   <button
-                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                    ref={dropdownButtonRef}
+                    onClick={handleDropdownToggle}
                     className="flex items-center space-x-2 text-slate-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-800 px-2 py-1"
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
@@ -107,32 +126,6 @@ export default function Header() {
                       />
                     </svg>
                   </button>
-
-                  {isDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-slate-800 border border-slate-600 shadow-lg z-50 rounded-md">
-                      <div className="py-1">
-                        <div className="px-4 py-2 text-xs text-slate-400 border-b border-slate-600">
-                          Signed in as
-                        </div>
-                        <div className="px-4 py-2 text-sm text-white font-medium border-b border-slate-600">
-                          {user.name}
-                        </div>
-                        <Link
-                          href="/profile"
-                          className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
-                          onClick={() => setIsDropdownOpen(false)}
-                        >
-                          Profile
-                        </Link>
-                        <a
-                          href="/auth/logout"
-                          className="block px-4 py-2 text-sm text-red-400 hover:text-red-200 hover:bg-red-700 transition-colors"
-                        >
-                          Sign out
-                        </a>
-                      </div>
-                    </div>
-                  )}
                 </div>
               ) : (
                 <a
@@ -178,6 +171,44 @@ export default function Header() {
           </div>
         </div>
       </header>
+
+      {/* Desktop Dropdown Portal */}
+      {mounted &&
+        user &&
+        isDropdownOpen &&
+        createPortal(
+          <div
+            ref={dropdownRef}
+            className="fixed w-48 bg-slate-800 border border-slate-600 shadow-lg z-50  hidden md:block "
+            style={{
+              top: `${dropdownPosition.top}px`,
+              right: `${dropdownPosition.right}px`,
+            }}
+          >
+            <div className="py-1">
+              <div className="px-4 py-2 text-xs text-slate-400 border-b border-slate-600">
+                Signed in as
+              </div>
+              <div className="px-4 py-2 text-sm text-white font-medium border-b border-slate-600">
+                {user.name}
+              </div>
+              <Link
+                href="/profile"
+                className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+                onClick={() => setIsDropdownOpen(false)}
+              >
+                Profile
+              </Link>
+              <a
+                href="/auth/logout"
+                className="block px-4 py-2 text-sm text-red-400 hover:text-red-200 hover:bg-red-700 transition-colors"
+              >
+                Sign out
+              </a>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Mobile Menu Portal - Only show if user is logged in */}
       {mounted &&
