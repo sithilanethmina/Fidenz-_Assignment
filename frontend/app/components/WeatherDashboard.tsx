@@ -6,7 +6,6 @@ import WeatherCard from "./WeatherCard";
 import ErrorBoundary from "./ErrorBoundary";
 import WeatherLoader from "../loaders/loader";
 import CityWeatherDetail from "./CityWeatherDetail";
-import Footer from "./Footer";
 import { WeatherData } from "../types/weather";
 import { useUser } from "@auth0/nextjs-auth0";
 
@@ -56,10 +55,29 @@ function WeatherDashboardContent() {
     );
   }
 
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-slate-800/50 backdrop-blur-sm shadow-xl p-8 text-center border border-slate-600/50">
+          <h2 className="text-2xl font-bold text-white mb-4">Please Log In</h2>
+          <p className="text-slate-300 mb-6">
+            You need to be logged in to view the weather dashboard.
+          </p>
+          <a
+            href="/auth/login"
+            className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium py-3 px-6  transition-all duration-200 transform hover:scale-105"
+          >
+            Log In
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   if (error && data.length === 0) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-slate-800/50 backdrop-blur-sm rounded-2xl shadow-xl p-8 text-center border border-slate-600/50">
+        <div className="max-w-md w-full bg-slate-800/50 backdrop-blur-sm  shadow-xl p-8 text-center border border-slate-600/50">
           <div className="text-red-400 text-4xl mb-4">🌩️</div>
           <h2 className="text-2xl font-bold text-white mb-4">
             Weather Unavailable
@@ -67,7 +85,7 @@ function WeatherDashboardContent() {
           <p className="text-slate-300 mb-6">{error}</p>
           <button
             onClick={retryFetch}
-            className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105"
+            className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-medium py-3 px-6  transition-all duration-200 transform hover:scale-105"
           >
             Try Again
           </button>

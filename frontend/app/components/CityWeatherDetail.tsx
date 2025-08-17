@@ -1,5 +1,5 @@
 "use client";
-
+import { useEffect } from "react";
 import { WeatherData } from "../types/weather";
 import { ArrowLeft, Cloud, Sun, CloudRain, CloudSnow, Zap } from "lucide-react";
 import Footer from "./Footer";
@@ -42,6 +42,11 @@ export default function CityWeatherDetail({
   weather,
   onBack,
 }: CityWeatherDetailProps) {
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const currentTime = new Date().toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
