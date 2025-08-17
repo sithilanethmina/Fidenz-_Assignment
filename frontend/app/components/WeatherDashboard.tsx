@@ -25,11 +25,7 @@ function WeatherDashboardContent() {
   };
 
   const handleAddCity = () => {
-    if (searchCity.trim()) {
-      // This would typically call your weather API to add a new city
-      console.log("Adding city:", searchCity);
-      setSearchCity("");
-    }
+    // TODO: Implement city addition logic
   };
 
   const handleCityClick = (weather: WeatherData) => {
@@ -65,7 +61,7 @@ function WeatherDashboardContent() {
           </p>
           <a
             href="/auth/login"
-            className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium py-3 px-6  transition-all duration-200 transform hover:scale-105"
+            className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium py-3 px-6  transition-all duration-200 transform active:scale-95"
           >
             Log In
           </a>

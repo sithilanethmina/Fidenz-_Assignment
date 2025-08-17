@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function SignupDisabled() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-slate-800/50 backdrop-blur-sm shadow-xl p-8 text-center border border-slate-600/50">
         <div className="text-yellow-400 text-4xl mb-4">🚫</div>
         <h2 className="text-2xl font-bold text-white mb-4">
@@ -29,7 +29,7 @@ export default function SignupDisabled() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/api/auth/login"
-            className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium py-3 px-6 transition-all duration-200 transform active:scale-95"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 transition-all duration-200 transform active:scale-95"
           >
             Try Sign In
           </Link>
