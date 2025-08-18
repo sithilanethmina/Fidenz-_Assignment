@@ -1,5 +1,6 @@
 export const API_ENDPOINTS = {
-  WEATHER: "/api/weather",
+  WEATHER: `${process.env.NEXT_PUBLIC_API_URL}/api/weather`,
+  AUTH_TOKEN: "/api/auth/token",
 } as const;
 
 export const CACHE_DURATION = {

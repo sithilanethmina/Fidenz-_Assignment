@@ -19,17 +19,19 @@ export class WeatherService {
     return Date.now() - this.cache.timestamp < this.CACHE_DURATION;
   }
 
-  public async fetchWeatherData(): Promise<WeatherData[]> {
+  public async fetchWeatherData(accessToken: string): Promise<WeatherData[]> {
     // Return cached data if valid
     if (this.isCacheValid() && this.cache) {
       return this.cache.data;
     }
 
     try {
-      const response = await fetch(`/api/weather`, {
+      // Direct backend call
+      const response = await fetch(`${API_BASE_URL}/api/weather`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
         },
         cache: "no-cache",
       });

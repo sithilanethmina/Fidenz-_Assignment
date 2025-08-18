@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { WeatherDashboardState } from "../types/weather";
 import { WeatherService } from "../services/weatherService";
+import { useAuth0Token } from "./useAuth0Token";
 
 export function useWeather() {
   const [state, setState] = useState<WeatherDashboardState>({
@@ -12,16 +13,27 @@ export function useWeather() {
     lastUpdated: null,
   });
 
+  const { accessToken, tokenLoading, tokenError, isAuthenticated } =
+    useAuth0Token();
   const weatherService = WeatherService.getInstance();
 
   const fetchWeather = useCallback(
     async (showLoading = true) => {
+      if (!isAuthenticated || !accessToken) {
+        setState((prev) => ({
+          ...prev,
+          loading: false,
+          error: tokenError || "Not authenticated",
+        }));
+        return;
+      }
+
       try {
         if (showLoading) {
           setState((prev) => ({ ...prev, loading: true, error: null }));
         }
 
-        const data = await weatherService.fetchWeatherData();
+        const data = await weatherService.fetchWeatherData(accessToken);
 
         setState({
           data,
@@ -42,7 +54,7 @@ export function useWeather() {
         }));
       }
     },
-    [weatherService]
+    [weatherService, accessToken, isAuthenticated, tokenError]
   );
 
   const refreshWeather = useCallback(() => {
@@ -55,8 +67,10 @@ export function useWeather() {
   }, [fetchWeather]);
 
   useEffect(() => {
-    fetchWeather(true);
-  }, [fetchWeather]);
+    if (!tokenLoading) {
+      fetchWeather(true);
+    }
+  }, [fetchWeather, tokenLoading]);
 
   // Auto-refresh every 10 minutes
   useEffect(() => {

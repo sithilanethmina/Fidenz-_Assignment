@@ -5,7 +5,16 @@ import weatherRoutes from "./routes/weather-routes.js";
 
 dotenv.config();
 const app = express();
-app.use(cors());
+
+// Configure CORS for frontend
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 
 app.use("/api/weather", weatherRoutes);
 

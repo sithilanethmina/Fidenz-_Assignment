@@ -45,7 +45,7 @@ export default function Profile() {
             Please log in to view your profile.
           </p>
           <a
-            href="/api/auth/login"
+            href="/auth/login"
             className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 transition-all duration-200 transform active:scale-95"
           >
             Login
@@ -311,7 +311,7 @@ export default function Profile() {
                     Back to Weather
                   </Link>
                   <a
-                    href="/api/auth/logout"
+                    href="/auth/logout"
                     className="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-6 transition-all duration-200 transform active:scale-95 text-center text-sm sm:text-base"
                   >
                     Sign Out

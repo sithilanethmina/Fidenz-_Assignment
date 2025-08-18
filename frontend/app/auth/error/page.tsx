@@ -63,7 +63,7 @@ function ErrorContent() {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
-            href="/api/auth/login"
+            href="/auth/login"
             className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 transition-all duration-200 transform active:scale-95"
           >
             Try Again
