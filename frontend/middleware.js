@@ -13,7 +13,7 @@ export async function middleware(request) {
       errorDescription?.includes("Signups are disabled")
     ) {
       return NextResponse.redirect(
-        new URL("/auth/signup-disabled", request.url)
+        new URL("/auth/signup-disabled", request.url),
       );
     }
 
@@ -59,6 +59,6 @@ export const config = {
      * - favicon.ico, sitemap.xml, robots.txt (metadata files)
      * - api (API routes)
      */
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api|images).*)",
   ],
 };

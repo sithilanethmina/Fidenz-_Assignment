@@ -1,12 +1,11 @@
 "use client";
-
+import Image from "next/image";
 import { useUser } from "@auth0/nextjs-auth0";
 import Link from "next/link";
 import WeatherLoader from "../loaders/loader";
 
 export default function Profile() {
   const { user, isLoading, error } = useUser();
-  console.log(user);
   if (isLoading) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center">
@@ -86,9 +85,11 @@ export default function Profile() {
             <div className="bg-slate-700/30 px-4 sm:px-6 lg:px-8 py-6 border-b border-slate-600/50">
               <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
                 {user.picture ? (
-                  <img
+                  <Image
                     src={user.picture}
                     alt={user.name || "Profile"}
+                    width={96}
+                    height={96}
                     className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-slate-600 flex-shrink-0"
                   />
                 ) : (
@@ -280,10 +281,10 @@ export default function Profile() {
                         {user.sub.startsWith("auth0|")
                           ? "Auth0"
                           : user.sub.startsWith("google-oauth2|")
-                          ? "Google"
-                          : user.sub.startsWith("github|")
-                          ? "GitHub"
-                          : "OAuth Provider"}
+                            ? "Google"
+                            : user.sub.startsWith("github|")
+                              ? "GitHub"
+                              : "OAuth Provider"}
                       </div>
                     </div>
                   )}

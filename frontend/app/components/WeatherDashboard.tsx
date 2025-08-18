@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import { useState } from "react";
 import { useWeather } from "../hooks/useWeather";
 import WeatherCard from "./WeatherCard";
@@ -101,9 +101,11 @@ function WeatherDashboardContent() {
       <div className="relative z-10">
         <header className="text-center py-8 px-4">
           <div className="flex items-center justify-center mb-6">
-            <img
+            <Image
               src="/images/sun.png"
               alt="Sun and Cloud"
+              width={60}
+              height={60}
               className="w-15 h-15 mr-2"
             />
             <h1 className="text-2xl md:text-3xl font-light text-white">

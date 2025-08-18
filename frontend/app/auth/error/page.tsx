@@ -11,7 +11,7 @@ function ErrorContent() {
 
   const getErrorMessage = (
     error: string | null,
-    description: string | null
+    description: string | null,
   ) => {
     switch (error) {
       case "access_denied":

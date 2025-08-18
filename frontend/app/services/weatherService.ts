@@ -1,4 +1,4 @@
-import { WeatherApiResponse, WeatherData } from "../types/weather";
+import { WeatherData } from "../types/weather";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -39,7 +39,7 @@ export class WeatherService {
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(
-          errorData.error || `HTTP error! status: ${response.status}`
+          errorData.error || `HTTP error! status: ${response.status}`,
         );
       }
 

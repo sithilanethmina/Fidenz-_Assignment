@@ -60,7 +60,7 @@ export function useWeather() {
         }));
       }
     },
-    [weatherService, accessToken, isAuthenticated, tokenError, tokenLoading]
+    [weatherService, accessToken, isAuthenticated, tokenError, tokenLoading],
   );
 
   const refreshWeather = useCallback(() => {
@@ -80,9 +80,12 @@ export function useWeather() {
 
   // Auto-refresh every 10 minutes
   useEffect(() => {
-    const interval = setInterval(() => {
-      fetchWeather(false); // Silent refresh
-    }, 10 * 60 * 1000);
+    const interval = setInterval(
+      () => {
+        fetchWeather(false); // Silent refresh
+      },
+      10 * 60 * 1000,
+    );
 
     return () => clearInterval(interval);
   }, [fetchWeather]);

@@ -16,7 +16,7 @@ export default function SignupDisabled() {
 
         <div className="space-y-4 mb-6">
           <p className="text-slate-400 text-sm">
-            We're not accepting new user registrations at this time. If you
+            We&apos;re not accepting new user registrations at this time. If you
             already have an account, please try signing in.
           </p>
 

@@ -9,7 +9,7 @@ import jwksRsa from "jwks-rsa";
 dotenv.config({ path: "./.env.local" });
 
 const app = express();
-const port = process.env.API_PORT;
+const port = process.env.API_PORT || 3002;
 const baseUrl = process.env.APP_BASE_URL;
 const domain = process.env.AUTH0_DOMAIN;
 const issuerBaseUrl = process.env.AUTH0_DOMAIN; // Fixed template literal
@@ -17,13 +17,13 @@ const audience = process.env.AUTH0_AUDIENCE;
 
 if (!baseUrl || !domain) {
   throw new Error(
-    "Please make sure that the file .env.local is in place and populated"
+    "Please make sure that the file .env.local is in place and populated",
   );
 }
 
 if (!audience) {
   console.log(
-    "AUTH0_AUDIENCE not set in .env.local. Shutting down API server."
+    "AUTH0_AUDIENCE not set in .env.local. Shutting down API server.",
   );
   process.exit(1);
 }
@@ -55,7 +55,7 @@ app.get("/api/shows", checkJwt, (req, res) => {
 
 // Server
 const server = app.listen(port, () =>
-  console.log(`API Server listening on port ${port}`)
+  console.log(`API Server listening on port ${port}`),
 );
 
 // Shutdown handling

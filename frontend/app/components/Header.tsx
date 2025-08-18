@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useUser } from "@auth0/nextjs-auth0";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
@@ -138,9 +139,11 @@ export default function Header() {
                     aria-label="User menu"
                   >
                     {user.picture ? (
-                      <img
+                      <Image
                         src={user.picture}
                         alt={user.name || "Profile"}
+                        width={32}
+                        height={32}
                         className="w-8 h-8 rounded-full border-2 border-slate-600"
                       />
                     ) : (
@@ -255,7 +258,7 @@ export default function Header() {
               </a>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
 
       {/* Mobile Menu Portal - Only show if user is logged in */}
@@ -312,9 +315,11 @@ export default function Header() {
                       {/* User Info */}
                       <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-600">
                         {user.picture ? (
-                          <img
+                          <Image
                             src={user.picture}
                             alt={user.name || "Profile"}
+                            width={48}
+                            height={48}
                             className="w-12 h-12 rounded-full border-2 border-slate-600"
                           />
                         ) : (
@@ -366,7 +371,7 @@ export default function Header() {
               </div>
             </div>
           </>,
-          document.body
+          document.body,
         )}
     </>
   );

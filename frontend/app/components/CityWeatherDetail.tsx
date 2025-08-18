@@ -1,25 +1,14 @@
 "use client";
+import Image from "next/image";
 import { useEffect } from "react";
 import { WeatherData } from "../types/weather";
-import { ArrowLeft, Cloud, Sun, CloudRain, CloudSnow, Zap } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Footer from "./Footer";
 
 interface CityWeatherDetailProps {
   weather: WeatherData;
   onBack: () => void;
 }
-
-const getWeatherIcon = (weather: any, size: number = 64) => {
-  const desc = weather.description.toLowerCase();
-  const iconClass = `w-${size / 4} h-${size / 4} text-white`;
-
-  if (desc.includes("clear")) return <Sun className={iconClass} />;
-  if (desc.includes("cloud")) return <Cloud className={iconClass} />;
-  if (desc.includes("rain")) return <CloudRain className={iconClass} />;
-  if (desc.includes("snow")) return <CloudSnow className={iconClass} />;
-  if (desc.includes("thunder")) return <Zap className={iconClass} />;
-  return <Cloud className={iconClass} />;
-};
 
 const formatTime = (isoString: string | null): string => {
   if (!isoString) return "--:--";
@@ -42,7 +31,6 @@ export default function CityWeatherDetail({
   weather,
   onBack,
 }: CityWeatherDetailProps) {
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -86,8 +74,11 @@ export default function CityWeatherDetail({
                 <div className="flex items-center justify-center gap-8 mb-6">
                   {/* Weather Icon */}
                   <div className="flex flex-col items-center">
-                    <img
+                    <Image
                       src={`https://openweathermap.org/img/wn/${weather.weather.icon}@2x.png`}
+                      alt={weather.weather.description}
+                      width={100}
+                      height={100}
                     />{" "}
                     <p className="text-white/90 text-lg capitalize mt-2">
                       {weather.weather.description}

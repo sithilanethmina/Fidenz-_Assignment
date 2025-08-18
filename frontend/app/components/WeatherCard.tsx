@@ -1,68 +1,6 @@
 "use client";
-
+import Image from "next/image";
 import { WeatherCardProps, WeatherData } from "../types/weather";
-import {
-  X,
-  Sun,
-  Cloud,
-  CloudRain,
-  CloudSnow,
-  Zap,
-  Eye,
-  Droplets,
-  Wind,
-  Gauge,
-  Sunrise,
-  Sunset,
-} from "lucide-react";
-
-const getWeatherIcon = (weather: any) => {
-  const desc = weather.description.toLowerCase();
-  const iconClass = "w-6 h-6 text-white";
-
-  if (desc.includes("clear")) return <Sun className={iconClass} />;
-  if (desc.includes("cloud")) return <Cloud className={iconClass} />;
-  if (desc.includes("rain")) return <CloudRain className={iconClass} />;
-  if (desc.includes("snow")) return <CloudSnow className={iconClass} />;
-  if (desc.includes("thunder")) return <Zap className={iconClass} />;
-  return <Cloud className={iconClass} />;
-};
-
-const getCardGradient = (index: number): string => {
-  const gradients = [
-    "bg-gradient-to-br from-blue-400 to-blue-600",
-    "bg-gradient-to-br from-purple-500 to-purple-700",
-    "bg-gradient-to-br from-green-400 to-green-600",
-    "bg-gradient-to-br from-orange-400 to-orange-600",
-    "bg-gradient-to-br from-red-500 to-red-700",
-    "bg-gradient-to-br from-indigo-500 to-indigo-700",
-    "bg-gradient-to-br from-pink-500 to-pink-700",
-    "bg-gradient-to-br from-teal-400 to-teal-600",
-  ];
-  return gradients[index % gradients.length];
-};
-
-const getWindDirection = (degrees: number): string => {
-  const directions = [
-    "N",
-    "NNE",
-    "NE",
-    "ENE",
-    "E",
-    "ESE",
-    "SE",
-    "SSE",
-    "S",
-    "SSW",
-    "SW",
-    "WSW",
-    "W",
-    "WNW",
-    "NW",
-    "NNW",
-  ];
-  return directions[Math.round(degrees / 22.5) % 16];
-};
 
 const formatTime = (isoString: string | null): string => {
   if (!isoString) return "--:--";
@@ -83,16 +21,10 @@ const formatDate = (isoString: string | null): string => {
 
 export default function WeatherCard({
   weather,
-  index,
-  onRemove,
   onClick,
 }: WeatherCardProps & {
-  onRemove?: (cityName: string) => void;
   onClick?: (weather: WeatherData) => void;
 }) {
-  const cardGradient = getCardGradient(index);
-  const weatherIcon = getWeatherIcon(weather.weather);
-
   // Get current time for display
   const currentTime = new Date().toLocaleTimeString("en-US", {
     hour: "numeric",
@@ -124,8 +56,11 @@ export default function WeatherCard({
         </div>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <img
+            <Image
               src={`https://openweathermap.org/img/wn/${weather.weather.icon}@2x.png`}
+              alt={weather.weather.description}
+              width={40}
+              height={40}
             />
             <p className="capitalize text-xs sm:text-sm md:text-base truncate">
               {weather.weather.description}

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { auth0 } from "@/lib/auth0";
+import { Session } from "@/app/types/auth0";
 
 export const GET = async (): Promise<NextResponse> => {
   try {
-    const session: any = await auth0.getSession();
-
+    const session: Session | null = await auth0.getSession();
     if (!session) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
