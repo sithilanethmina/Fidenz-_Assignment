@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { WeatherCardProps, WeatherData } from "../types/weather";
+import ArrowIcon from "./ArrowIcon";
 
 const formatTime = (isoString: string | null): string => {
   if (!isoString) return "--:--";
@@ -99,20 +100,7 @@ export default function WeatherCard({
               className="transform"
               style={{ rotate: `${weather.wind.direction}deg` }}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                className="w-4 h-4"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v18m0 0l-6-6m6 6l6-6"
-                />
-              </svg>
+              <ArrowIcon />
             </div>
             <span className="text-xs whitespace-nowrap">
               {weather.wind.speed.toFixed(1)} m/s {weather.wind.direction}°
@@ -154,20 +142,7 @@ export default function WeatherCard({
               className="transform mb-1"
               style={{ rotate: `${weather.wind.direction}deg` }}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                className="w-6 h-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v18m0 0l-6-6m6 6l6-6"
-                />
-              </svg>
+              <ArrowIcon />
             </div>
             <div className="whitespace-nowrap text-center text-xs">
               {weather.wind.speed.toFixed(1)} m/s {weather.wind.direction}°

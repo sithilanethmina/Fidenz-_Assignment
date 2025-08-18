@@ -72,7 +72,7 @@ export default function Header() {
     if (dropdownButtonRef.current) {
       const rect = dropdownButtonRef.current.getBoundingClientRect();
       setDropdownPosition({
-        top: rect.bottom + 4, // Remove window.scrollY since we're using fixed positioning
+        top: rect.bottom + 4,
         right: window.innerWidth - rect.right,
       });
     }
@@ -258,7 +258,7 @@ export default function Header() {
               </a>
             </div>
           </div>,
-          document.body,
+          document.body
         )}
 
       {/* Mobile Menu Portal - Only show if user is logged in */}
@@ -371,7 +371,7 @@ export default function Header() {
               </div>
             </div>
           </>,
-          document.body,
+          document.body
         )}
     </>
   );

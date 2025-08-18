@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+import { OPENWEATHER_API_BASE_URL, OPENWEATHER_API_UNITS } from "../config/appConfig.js";
 import { cache } from "../util/cache.js";
 import fs from "fs";
 import axios from "axios";
@@ -28,7 +29,9 @@ export const fetchAllWeatherData = async () => {
 
   try {
     const response = await axios.get(
-      `https://api.openweathermap.org/data/2.5/group?id=${cityCodes}&units=metric&appid=${WEATHER_API_KEY}`
+      `${
+      OPENWEATHER_API_BASE_URL
+    }/group?id=${cityCodes}&units=${OPENWEATHER_API_UNITS}&appid=${WEATHER_API_KEY}`
     );
 
     const weatherList = response.data.list.map((city) => ({
@@ -88,7 +91,9 @@ export const fetchAllWeatherData = async () => {
     const weatherPromises = citiesData.List.map(async (city) => {
       try {
         const response = await axios.get(
-          `https://api.openweathermap.org/data/2.5/weather?id=${city.CityCode}&units=metric&appid=${WEATHER_API_KEY}`
+          `${
+          OPENWEATHER_API_BASE_URL
+        }/weather?id=${city.CityCode}&units=${OPENWEATHER_API_UNITS}&appid=${WEATHER_API_KEY}`
         );
         const data = response.data;
         return {
