@@ -106,7 +106,6 @@ A full-stack weather application built with Next.js frontend and Express.js back
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
-- `npm run api` - Start alternative API server
 
 ## 📝 API Documentation
 
