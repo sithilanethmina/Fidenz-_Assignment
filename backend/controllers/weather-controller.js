@@ -116,8 +116,6 @@ export const getWeatherData = async (req, res) => {
           const response = await axios.get(
             `https://api.openweathermap.org/data/2.5/weather?id=${city.CityCode}&units=metric&appid=${WEATHER_API_KEY}`
           );
-          console.log(response.data);
-
           const data = response.data;
           // --- 6. Process and structure the data from individual responses ---
           return {
