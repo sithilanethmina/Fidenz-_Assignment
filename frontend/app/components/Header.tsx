@@ -22,6 +22,7 @@ export default function Header() {
     setMounted(true);
   }, []);
 
+  // Handle click outside and escape key
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -41,22 +42,59 @@ export default function Header() {
       }
     }
 
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    }
+
+    function handleScroll() {
+      // Close dropdown on scroll to prevent positioning issues
+      if (isDropdownOpen) {
+        setIsDropdownOpen(false);
+      }
+    }
+
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    window.addEventListener("scroll", handleScroll);
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isDropdownOpen]);
 
-  const handleDropdownToggle = () => {
-    if (!isDropdownOpen && dropdownButtonRef.current) {
+  const updateDropdownPosition = () => {
+    if (dropdownButtonRef.current) {
       const rect = dropdownButtonRef.current.getBoundingClientRect();
       setDropdownPosition({
-        top: rect.bottom + window.scrollY,
+        top: rect.bottom + 4, // Remove window.scrollY since we're using fixed positioning
         right: window.innerWidth - rect.right,
       });
     }
+  };
+
+  const handleDropdownToggle = () => {
+    if (!isDropdownOpen) {
+      updateDropdownPosition();
+    }
     setIsDropdownOpen(!isDropdownOpen);
   };
+
+  // Update dropdown position on window resize
+  useEffect(() => {
+    if (isDropdownOpen) {
+      const handleResize = () => {
+        updateDropdownPosition();
+      };
+
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
+    }
+  }, [isDropdownOpen]);
 
   if (isLoading) {
     return (
@@ -92,9 +130,12 @@ export default function Header() {
                   <button
                     ref={dropdownButtonRef}
                     onClick={handleDropdownToggle}
-                    className="flex items-center space-x-2 text-slate-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-800 px-2 py-1"
+                    className={`flex items-center space-x-2 text-slate-300 hover:text-white transition-all duration-200 focus:outline-non px-3 py-2 ${
+                      isDropdownOpen ? "scale-95 " : "scale-100"
+                    }`}
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
+                    aria-label="User menu"
                   >
                     {user.picture ? (
                       <img
@@ -130,7 +171,7 @@ export default function Header() {
               ) : (
                 <a
                   href="/auth/login"
-                  className="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 font-medium transition-colors"
+                  className="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2  font-medium transition-colors focus:outline-none"
                 >
                   Sign in
                 </a>
@@ -142,7 +183,7 @@ export default function Header() {
               {user ? (
                 <button
                   onClick={() => setIsMobileMenuOpen(true)}
-                  className="mobile-menu-trigger text-slate-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-800 p-2"
+                  className="mobile-menu-trigger text-slate-300 hover:text-white transition-colors focus:outline-none  p-2"
                   aria-label="Open menu"
                 >
                   <svg
@@ -162,7 +203,7 @@ export default function Header() {
               ) : (
                 <a
                   href="/auth/login"
-                  className="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 text-sm font-medium transition-colors rounded"
+                  className="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 text-sm font-medium transition-colors  focus:outline-none"
                 >
                   Sign in
                 </a>
@@ -179,29 +220,36 @@ export default function Header() {
         createPortal(
           <div
             ref={dropdownRef}
-            className="fixed w-48 bg-slate-800 border border-slate-600 shadow-lg z-50  hidden md:block "
+            className="fixed w-48 bg-slate-800 border border-slate-600 shadow-xl z-50 hidden md:block animate-in fade-in-0 zoom-in-95 duration-200"
             style={{
               top: `${dropdownPosition.top}px`,
               right: `${dropdownPosition.right}px`,
             }}
+            role="menu"
+            aria-orientation="vertical"
+            aria-labelledby="user-menu-button"
           >
             <div className="py-1">
               <div className="px-4 py-2 text-xs text-slate-400 border-b border-slate-600">
                 Signed in as
               </div>
-              <div className="px-4 py-2 text-sm text-white font-medium border-b border-slate-600">
+              <div className="px-4 py-2 text-sm text-white font-medium border-b border-slate-600 truncate">
                 {user.name}
               </div>
               <Link
                 href="/profile"
-                className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+                className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700 transition-colors focus:outline-none focus:bg-slate-700 focus:text-white"
                 onClick={() => setIsDropdownOpen(false)}
+                role="menuitem"
+                tabIndex={0}
               >
                 Profile
               </Link>
               <a
                 href="/auth/logout"
-                className="block px-4 py-2 text-sm text-red-400 hover:text-red-200 hover:bg-red-700 transition-colors"
+                className="block px-4 py-2 text-sm text-red-400 hover:text-red-200 hover:bg-red-900/50 transition-colors focus:outline-none focus:bg-red-900/50 focus:text-red-200 "
+                role="menuitem"
+                tabIndex={0}
               >
                 Sign out
               </a>
@@ -218,7 +266,7 @@ export default function Header() {
           <>
             {/* Backdrop */}
             <div
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              className="fixed inset-0 bg-black/50 z-40 md:hidden animate-in fade-in-0 duration-300"
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
@@ -228,6 +276,9 @@ export default function Header() {
               className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-slate-800 border-l border-slate-600 shadow-xl z-50 md:hidden transform transition-transform duration-300 ease-in-out ${
                 isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
               }`}
+              role="dialog"
+              aria-modal="true"
+              aria-label="User menu"
             >
               <div className="flex flex-col h-full">
                 {/* Header */}
@@ -235,7 +286,7 @@ export default function Header() {
                   <h2 className="text-lg font-medium text-white">Menu</h2>
                   <button
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-slate-300 hover:text-white transition-colors p-2"
+                    className="text-slate-300 hover:text-white transition-colors p-2  focus:outline-none "
                     aria-label="Close menu"
                   >
                     <svg
@@ -271,14 +322,14 @@ export default function Header() {
                             {user.name?.charAt(0)}
                           </div>
                         )}
-                        <div>
+                        <div className="flex-1 min-w-0">
                           <div className="text-sm text-slate-400">
                             Signed in as
                           </div>
-                          <div className="text-white font-medium">
+                          <div className="text-white font-medium truncate">
                             {user.name}
                           </div>
-                          <div className="text-sm text-slate-300">
+                          <div className="text-sm text-slate-300 truncate">
                             {user.nickname}
                           </div>
                         </div>
@@ -288,14 +339,14 @@ export default function Header() {
                       <nav className="space-y-2">
                         <Link
                           href="/profile"
-                          className="block px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors rounded-md"
+                          className="block px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors focus:outline-none focus:bg-slate-700 focus:text-white"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
                           Profile
                         </Link>
                         <a
                           href="/auth/logout"
-                          className="block px-4 py-3 text-red-400 hover:text-red-200 hover:bg-red-700 transition-colors rounded-md"
+                          className="block px-4 py-3 text-red-400 hover:text-red-200 hover:bg-red-900/50 transition-colors focus:outline-none focus:bg-red-900/50 focus:text-red-200"
                         >
                           Sign out
                         </a>
@@ -305,7 +356,7 @@ export default function Header() {
                     <div className="p-4">
                       <a
                         href="/auth/login"
-                        className="block w-full text-center bg-slate-700 hover:bg-slate-600 text-white px-4 py-3 font-medium transition-colors rounded-md"
+                        className="block w-full text-center bg-slate-700 hover:bg-slate-600 text-white px-4 py-3 font-medium transition-colors"
                       >
                         Sign in
                       </a>
