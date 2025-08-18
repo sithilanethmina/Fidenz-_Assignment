@@ -19,7 +19,13 @@ export function useWeather() {
 
   const fetchWeather = useCallback(
     async (showLoading = true) => {
+      // If still loading auth or token, don't do anything
+      if (tokenLoading) {
+        return;
+      }
+
       if (!isAuthenticated || !accessToken) {
+        // Auth is complete but no valid authentication
         setState((prev) => ({
           ...prev,
           loading: false,
@@ -54,7 +60,7 @@ export function useWeather() {
         }));
       }
     },
-    [weatherService, accessToken, isAuthenticated, tokenError]
+    [weatherService, accessToken, isAuthenticated, tokenError, tokenLoading]
   );
 
   const refreshWeather = useCallback(() => {
@@ -85,5 +91,6 @@ export function useWeather() {
     ...state,
     refreshWeather,
     retryFetch,
+    tokenLoading,
   };
 }

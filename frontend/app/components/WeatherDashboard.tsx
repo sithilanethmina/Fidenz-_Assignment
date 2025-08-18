@@ -10,8 +10,15 @@ import { WeatherData } from "../types/weather";
 import { useUser } from "@auth0/nextjs-auth0";
 
 function WeatherDashboardContent() {
-  const { data, loading, error, lastUpdated, refreshWeather, retryFetch } =
-    useWeather();
+  const {
+    data,
+    loading,
+    error,
+    lastUpdated,
+    refreshWeather,
+    retryFetch,
+    tokenLoading,
+  } = useWeather();
   const [searchCity, setSearchCity] = useState("");
   const [selectedCity, setSelectedCity] = useState<WeatherData | null>(null);
   const { user, isLoading } = useUser();
@@ -43,7 +50,7 @@ function WeatherDashboardContent() {
     );
   }
 
-  if (loading && data.length === 0) {
+  if ((loading || isLoading || tokenLoading) && data.length === 0) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center">
         <WeatherLoader />
@@ -51,7 +58,7 @@ function WeatherDashboardContent() {
     );
   }
 
-  if (!user) {
+  if (!user && !isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-slate-800/50 backdrop-blur-sm shadow-xl p-8 text-center border border-slate-600/50">
@@ -74,7 +81,6 @@ function WeatherDashboardContent() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-slate-800/50 backdrop-blur-sm  shadow-xl p-8 text-center border border-slate-600/50">
-          <div className="text-red-400 text-4xl mb-4">🌩️</div>
           <h2 className="text-2xl font-bold text-white mb-4">
             Weather Unavailable
           </h2>
@@ -93,9 +99,6 @@ function WeatherDashboardContent() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 relative overflow-hidden">
       <div className="relative z-10">
-        {/* Loading indicator */}
-        {isLoading && <WeatherLoader />}
-
         <header className="text-center py-8 px-4">
           <div className="flex items-center justify-center mb-6">
             <img

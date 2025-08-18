@@ -4,13 +4,22 @@ import { useState, useEffect } from "react";
 export const useAuth0Token = () => {
   const { user, isLoading } = useUser();
   const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [tokenLoading, setTokenLoading] = useState(false);
+  const [tokenLoading, setTokenLoading] = useState(true); // Start as true
   const [tokenError, setTokenError] = useState<string | null>(null);
 
   useEffect(() => {
     const getAccessToken = async () => {
-      if (!user || isLoading) return;
+      if (isLoading) return; // Still loading auth
 
+      if (!user) {
+        // No user, auth is complete
+        setTokenLoading(false);
+        setTokenError(null);
+        setAccessToken(null);
+        return;
+      }
+
+      // User exists, fetch token
       setTokenLoading(true);
       setTokenError(null);
 
