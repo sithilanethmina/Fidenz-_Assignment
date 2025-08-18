@@ -8,8 +8,6 @@ A full-stack weather application built with Next.js frontend and Express.js back
 
 - Node.js (v18 or higher)
 - npm or yarn
-- Auth0 account (for authentication)
-- Weather API key
 
 ### Installation
 
